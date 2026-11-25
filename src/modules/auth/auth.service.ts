@@ -35,7 +35,7 @@ const loginUser = async(payload : IloginUser) => {
     const accessToken = jwtUtils.createToken(
         jwtPayload,
         config.jwt_access_secret,
-        config.jwt_access_expires_in as SignOptions
+        config.jwt_access_expires_in as SignOptions["expiresIn"]
     )
 
     //     const refreshToken = jwt.sign(
@@ -48,7 +48,7 @@ const loginUser = async(payload : IloginUser) => {
     const refreshToken = jwtUtils.createToken(
         jwtPayload,
         config.jwt_access_secret,
-        config.jwt_refresh_expires_in as SignOptions
+        config.jwt_refresh_expires_in as SignOptions["expiresIn"]
     )
 
     return {
