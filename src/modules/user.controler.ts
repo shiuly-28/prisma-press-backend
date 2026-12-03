@@ -34,16 +34,21 @@ const getMyProfile = catchAsync(async(req: Request, res: Response, next: NextFun
 const {accessToken} = req.cookies;
 console.log(accessToken)
 
-const verifiedToken = jwtUtils.verifyToken(accessToken, config.jwt_access_secret)
-console.log(verifiedToken)
+// const verifiedToken = jwtUtils.verifyToken(accessToken, config.jwt_access_secret)
+// console.log(req.user, "user Request")
 
 
-if(typeof verifiedToken === "string"){
-    throw new Error(verifiedToken)
-}
-const profile = await userService.getMyProfileFromDB(verifiedToken.id)
+// if(typeof verifiedToken === "string"){
+//     throw new Error(verifiedToken)
+// }
+const profile = await userService.getMyProfileFromDB(req.user?.id as string)
 
-
+sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Profile retrieved successfully",
+    data: { profile }
+})
 })
 
 

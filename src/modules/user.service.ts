@@ -54,7 +54,7 @@ const registerUserIntroDB = async (payload : RegisterUserPayload) => {
 
 
 const getMyProfileFromDB = async (userId : string) => {
-const user = await  prisma.user.findUniqueOrThrow({
+const user = await prisma.user.findUniqueOrThrow({
     where : {id: userId},
     omit : {
         password : true
